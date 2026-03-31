@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marc Lefebvre — Coach Business & Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0C0B09;
+      --bg2: #141310;
+      --bg3: #1C1A16;
+      --gold: #C4953A;
+      --gold-light: #E8C06A;
+      --gold-dim: #7A5D22;
+      --cream: #F0E8D6;
+      --cream-dim: #A89880;
+      --border: #2A2720;
+      --serif: 'Cormorant Garant', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s, border-bottom 0.4s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(12, 11, 9, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--cream-dim);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      padding: 0.55rem 1.4rem;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s, border-color 0.3s, color 0.3s;
+    }
+    .nav-cta:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--bg);
+    }
+
+    /* HERO */
+    #accueil {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 5% 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 60% 40%, rgba(196,149,58,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 0.8rem;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(3.5rem, 7vw, 7rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      max-width: 800px;
+      margin-bottom: 1.5rem;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      max-width: 460px;
+      color: var(--cream-dim);
+      font-size: 1rem;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg);
+      padding: 0.85rem 2.2rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-secondary {
+      color: var(--cream-dim);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .btn-secondary:hover { color: var(--cream); border-color: var(--cream-dim); }
+    .hero-stats {
+      margin-top: 5rem;
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .stat-item { border-left: 1px solid var(--border); padding-left: 1.5rem; }
+    .stat-number {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--cream);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-dim); }
+
+    /* SECTIONS */
+    section { padding: 7rem 5%; }
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    h2 em { font-style: italic; color: var(--gold); }
+    .section-line {
+      width: 3rem;
+      height: 1px;
+      background: var(--gold-dim);
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    /* APROPOS */
+    #apropos { background: var(--bg2); }
+    .apropos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1100px;
+    }
+    .apropos-img-wrap {
+      position: relative;
+    }
+    .apropos-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream-dim);
+      font-family: var(--serif);
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+    }
+    .apropos-img-accent {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 60%;
+      height: 60%;
+      border: 1px solid var(--gold-dim);
+      z-index: -1;
+    }
+    .apropos-text p { color: var(--cream-dim); margin-bottom: 1.5rem; font-size: 1rem; }
+    .apropos-list { list-style: none; margin: 2rem 0; }
+    .apropos-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--cream-dim);
+    }
+    .apropos-list li::before {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* SERVICES */
+    #services { background: var(--bg); }
+    .services-intro { max-width: 600px; margin-bottom: 4rem; }
+    .services-intro p { color: var(--cream-dim); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+    }
+    .service-card {
+      background: var(--bg2);
+      padding: 2.5rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card:hover { background: var(--bg3); }
+    .service-card.featured { background: var(--bg3); }
+    .service-card.featured::before {
+      content: 'Populaire';
+      position: absolute;
+      top: 1.2rem; right: 1.2rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      padding: 0.25rem 0.6rem;
+    }
+    .service-number {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .service-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+      color: var(--cream);
+    }
+    .service-duration {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .service-desc { color: var(--cream-dim); font-size: 0.9rem; margin-bottom: 2rem; line-height: 1.8; }
+    .service-features { list-style: none; margin-bottom: 2.5rem; }
+    .service-features li {
+      font-size: 0.85rem;
+      color: var(--cream-dim);
+      padding: 0.4rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .service-features li::before {
+      content: '';
+      display: block;
+      width: 12px;
+      height: 1px;
+      background: var(--gold-dim);
+      flex-shrink: 0;
+    }
+    .service-price {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--cream);
+    }
+    .service-price span { font-size: 0.9rem; color: var(--cream-dim); font-family: var(--sans); font-weight: 300; }
+
+    /* TÉMOIGNAGES */
+    #temoignages { background: var(--bg2); }
+    .temoignages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .temoignage-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      position: relative;
+    }
+    .temoignage-quote {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      color: var(--gold-dim);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .temoignage-text {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .temoignage-author { border-top: 1px solid var(--border); padding-top: 1.2rem; }
+    .temoignage-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+    }
+    .temoignage-role { font-size: 0.78rem; color: var(--cream-dim); margin-top: 0.2rem; }
+    .stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.1em; margin-bottom: 1.5rem; }
+
+    /* CONTACT */
+    #contact { background: var(--bg); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      max-width: 1100px;
+    }
+    .contact-info p { color: var(--cream-dim); margin-bottom: 2.5rem; }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-detail-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+    .contact-detail-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-dim); margin-bottom: 0.2rem; }
+    .contact-detail-value { font-size: 0.95rem; color: var(--cream); }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-dim); }
+    .form-input, .form-textarea {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      padding: 0.9rem 1rem;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--gold-dim); }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--cream-dim); opacity: 0.5; }
+    .form-textarea { resize: vertical; min-height: 130px; }
+    .form-submit {
+      background: var(--gold);
+      color: var(--bg);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: var(--cream);
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy { font-size: 0.78rem; color: var(--cream-dim); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.78rem; color: var(--cream-dim); text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .apropos-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .temoignages-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+    }
+
+    /* ANIMATIONS */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#accueil" class="nav-logo">Marc <span>Lefebvre</span></a>
+    <ul class="nav-links">
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#temoignages">Témoignages</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Prendre RDV</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="accueil">
+    <div class="hero-bg"></div>
+    <span class="hero-tag">Coach Business & Performance</span>
+    <h1>Construisez<br>un business<br><em>qui vous libère.</em></h1>
+    <p class="hero-sub">J'accompagne les entrepreneurs et dirigeants ambitieux à structurer leur activité, développer leur leadership et atteindre leurs objectifs sans sacrifier leur vie.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Réserver un appel offert</a>
+      <a href="#services" class="btn-secondary">Voir mes programmes</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">+200</span>
+        <span class="stat-label">Entrepreneurs accompagnés</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">8 ans</span>
+        <span class="stat-label">D'expérience terrain</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">94%</span>
+        <span class="stat-label">Taux de satisfaction</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section id="apropos">
+    <div class="apropos-grid fade-in">
+      <div class="apropos-img-wrap">
+        <div class="apropos-img">Photo du coach</div>
+        <div class="apropos-img-accent"></div>
+      </div>
+      <div class="apropos-text">
+        <span class="section-tag">À propos</span>
+        <h2>Une méthode née<br>du <em>terrain</em></h2>
+        <div class="section-line"></div>
+        <p>Ancien directeur commercial dans le secteur tech, j'ai construit et vendu ma première entreprise à 35 ans. Ce parcours m'a appris que la réussite tient rarement à la stratégie seule — elle tient à la clarté, l'exécution et l'état d'esprit.</p>
+        <p>Depuis 8 ans, j'accompagne des entrepreneurs à transformer leur potentiel en résultats concrets, grâce à un coaching ancré dans la réalité business et orienté performance.</p>
+        <ul class="apropos-list">
+          <li>Certifié ICF (International Coaching Federation)</li>
+          <li>Formateur en leadership chez HEC Executive Education</li>
+          <li>Fondateur de 3 entreprises — dont 2 cédées</li>
+          <li>Conférencier TEDx Paris 2021</li>
+        </ul>
+        <a href="#contact" class="btn-primary">Me contacter</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-intro fade-in">
+      <span class="section-tag">Programmes</span>
+      <h2>Un accompagnement<br>taillé pour <em>vos ambitions</em></h2>
+      <div class="section-line"></div>
+      <p>Trois formules adaptées à votre stade de développement, de la clarification stratégique à la transformation complète de votre activité.</p>
+    </div>
+    <div class="services-grid fade-in">
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <div class="service-title">Session Stratégique</div>
+        <div class="service-duration">1 séance — 90 min</div>
+        <p class="service-desc">Un diagnostic approfondi de votre situation pour débloquer un point précis : offre, positionnement, organisation ou priorités.</p>
+        <ul class="service-features">
+          <li>Analyse de votre situation actuelle</li>
+          <li>Plan d'action concret sur 30 jours</li>
+          <li>Compte-rendu écrit inclus</li>
+        </ul>
+        <div class="service-price">350 € <span>/ séance</span></div>
+      </div>
+      <div class="service-card featured">
+        <div class="service-number">02</div>
+        <div class="service-title">Programme Accélération</div>
+        <div class="service-duration">3 mois — 12 séances</div>
+        <p class="service-desc">Un accompagnement intensif pour structurer votre business, développer votre leadership et multiplier vos résultats de façon durable.</p>
+        <ul class="service-features">
+          <li>1 séance hebdomadaire de 60 min</li>
+          <li>Accès WhatsApp entre les séances</li>
+          <li>Outils & templates exclusifs</li>
+          <li>Bilan mensuel avec plan ajusté</li>
+        </ul>
+        <div class="service-price">2 400 € <span>/ trimestre</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <div class="service-title">Immersion CEO</div>
+        <div class="service-duration">6 mois — suivi premium</div>
+        <p class="service-desc">Le programme de transformation complet pour les dirigeants qui veulent changer de dimension : posture, vision, équipe et scalabilité.</p>
+        <ul class="service-features">
+          <li>Séances illimitées (jusqu'à 2/sem)</li>
+          <li>Accès direct 7j/7 par téléphone</li>
+          <li>Revue stratégique trimestrielle</li>
+          <li>Réseau d'entrepreneurs partenaires</li>
+        </ul>
+        <div class="service-price">5 800 € <span>/ semestre</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÉMOIGNAGES -->
+  <section id="temoignages">
+    <span class="section-tag fade-in">Témoignages</span>
+    <h2 class="fade-in">Ce que disent ceux<br>qui sont <em>passés à l'action</em></h2>
+    <div class="temoignages-grid fade-in">
+      <div class="temoignage-card">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <div class="temoignage-quote">"</div>
+        <p class="temoignage-text">En 3 mois avec Marc, j'ai doublé mon chiffre d'affaires et — surtout — je travaille 30% de moins. Sa méthode est claire, directe, et vraiment orientée résultats.</p>
+        <div class="temoignage-author">
+          <div class="temoignage-name">Sophie Mercier</div>
+          <div class="temoignage-role">Consultante RH — 12 ans d'expérience</div>
+        </div>
+      </div>
+      <div class="temoignage-card">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <div class="temoignage-quote">"</div>
+        <p class="temoignage-text">Ce qui m'a frappé c'est sa capacité à voir immédiatement où est le vrai problème. On ne perd pas de temps. Chaque séance se termine avec un plan d'action précis que j'applique vraiment.</p>
+        <div class="temoignage-author">
+          <div class="temoignage-name">Thomas Bertin</div>
+          <div class="temoignage-role">Fondateur — Agence Marketing Digital</div>
+        </div>
+      </div>
+      <div class="temoignage-card">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <div class="temoignage-quote">"</div>
+        <p class="temoignage-text">J'avais essayé d'autres coachs avant Marc. La différence ? Il parle business, pas que développement personnel. Il comprend les enjeux réels d'un entrepreneur.</p>
+        <div class="temoignage-author">
+          <div class="temoignage-name">Amira Khalil</div>
+          <div class="temoignage-role">CEO — Startup E-commerce (1,2M€ CA)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-grid fade-in">
+      <div class="contact-info">
+        <span class="section-tag">Contact</span>
+        <h2>Commençons par<br>un appel <em>offert</em></h2>
+        <div class="section-line"></div>
+        <p>30 minutes pour faire le point sur votre situation, définir vos priorités et voir si nous sommes faits pour travailler ensemble. Sans engagement.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉</div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value">marc@marclefebvre.fr</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">☎</div>
+          <div>
+            <div class="contact-detail-label">Téléphone</div>
+            <div class="contact-detail-value">+33 6 12 34 56 78</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">◎</div>
+          <div>
+            <div class="contact-detail-label">Disponibilité</div>
+            <div class="contact-detail-value">Lun–Ven, 9h–18h (Paris)</div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Prénom</label>
+            <input type="text" class="form-input" placeholder="Jean">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom</label>
+            <input type="text" class="form-input" placeholder="Dupont">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="jean@exemple.fr">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Votre activité</label>
+          <input type="text" class="form-input" placeholder="Ex : consultant, e-commerçant, coach...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Votre message</label>
+          <textarea class="form-textarea" placeholder="Décrivez brièvement votre situation et ce que vous souhaitez changer..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Envoyer ma demande →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Marc <span>Lefebvre</span> — Coach Business</div>
+    <div class="footer-links">
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2025 Marc Lefebvre. Tous droits réservés.</div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = 'Message envoyé ✓';
+      btn.style.background = '#3A7A50';
+      setTimeout(() => {
+        btn.textContent = 'Envoyer ma demande →';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
